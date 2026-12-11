@@ -25,7 +25,7 @@
       "version": "0.1.0",
       "dependencies": {
         "@every-mind/contracts": "workspace:*",
-        "nsh-mindmap": "github:LuarAssassin/nsh-mindmap",
+        "nsh-mindmap": "github:LuarAssassin/nsh-mindmap#v0.1.0",
       },
     },
     "apps/host": {
@@ -41,7 +41,7 @@
       "name": "@every-mind/contracts",
       "version": "0.1.0",
       "dependencies": {
-        "nsh-mindmap": "github:LuarAssassin/nsh-mindmap",
+        "nsh-mindmap": "github:LuarAssassin/nsh-mindmap#v0.1.0",
       },
     },
     "packages/mind-compiler": {
@@ -49,7 +49,7 @@
       "version": "0.1.0",
       "dependencies": {
         "@every-mind/contracts": "workspace:*",
-        "nsh-mindmap": "github:LuarAssassin/nsh-mindmap",
+        "nsh-mindmap": "github:LuarAssassin/nsh-mindmap#v0.1.0",
       },
     },
   },
@@ -934,7 +934,7 @@
 
     "node-releases": ["node-releases@2.0.69", "", {}, "sha512-d5F42lBs2joQkGNrIMVwWvM9wfSqvU/a3Lg+1GJMbNhflgOE6riYjwjkfCyNzNpvblWPeLIUn5Z78Rx6mAGXBg=="],
 
-    "nsh-mindmap": ["nsh-mindmap@github:LuarAssassin/nsh-mindmap#c2f5342", { "hasInstallScript": true }, "LuarAssassin-nsh-mindmap-c2f5342", "sha512-Keobf6xQhA7Sexwu5o0LFHTAOnmZBXubOO+ViV5JHvY/Twqo7YnTleiMbMs6JM54+vyBcrYjpsXIl6+xrjjhFw=="],
+    "nsh-mindmap": ["nsh-mindmap@github:LuarAssassin/nsh-mindmap#fa8f4a0", { "hasInstallScript": true }, "LuarAssassin-nsh-mindmap-fa8f4a0", "sha512-bp/dAti9YD9uVt8gb6vDlitgfLnGKwlO3eeD/HKuYkC0YkLTkc0qtoFd7RFyt388QS1wmnp7yiSMHb1rVRjsXQ=="],
 
     "nth-check": ["nth-check@2.1.1", "", { "dependencies": { "boolbase": "^1.0.0" } }, "sha512-lqjrjmaOoAnWfMmBPL+XNnynZh2+swxiX3WUE0s4yEHI6m+AwrK2UZOimIRl3X/4QctVqS8AiZjFqyOGrMXb/w=="],
 

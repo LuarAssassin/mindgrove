@@ -13,6 +13,6 @@
   },
   "dependencies": {
     "@every-mind/contracts": "workspace:*",
-    "nsh-mindmap": "github:LuarAssassin/nsh-mindmap"
+    "nsh-mindmap": "github:LuarAssassin/nsh-mindmap#v0.1.0"
   }
 }

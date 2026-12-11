@@ -12,6 +12,6 @@
     "test": "bun --bun vitest --run"
   },
   "dependencies": {
-    "nsh-mindmap": "github:LuarAssassin/nsh-mindmap"
+    "nsh-mindmap": "github:LuarAssassin/nsh-mindmap#v0.1.0"
   }
 }
