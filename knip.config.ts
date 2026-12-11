@@ -14,9 +14,6 @@ export default {
     "apps/host": {
       ignoreExportsUsedInFile: true,
     },
-    "apps/viewer": {
-      ignoreExportsUsedInFile: true,
-    },
     "apps/client": {
       entry: ["App.tsx", "test/**/*.test.{ts,tsx}"],
       ignoreExportsUsedInFile: true,

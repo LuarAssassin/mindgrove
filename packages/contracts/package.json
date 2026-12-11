@@ -10,5 +10,8 @@
     "typecheck": "bun check",
     "lint": "eslint --cache --cache-location node_modules/.cache/eslint .",
     "test": "bun --bun vitest --run"
+  },
+  "dependencies": {
+    "nsh-mindmap": "github:LuarAssassin/nsh-mindmap"
   }
 }

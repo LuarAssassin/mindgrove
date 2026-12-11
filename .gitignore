@@ -6,7 +6,7 @@ out/
 target/
 .turbo/
 .nsh/
-apps/client/.nsh/
+**/.nsh/
 .everymind/
 .env
 .env.*

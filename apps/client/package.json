@@ -12,6 +12,7 @@
     "package:android": "bun ../../scripts/nsh-client.ts package App.tsx --target android"
   },
   "dependencies": {
-    "@every-mind/contracts": "workspace:*"
+    "@every-mind/contracts": "workspace:*",
+    "nsh-mindmap": "github:LuarAssassin/nsh-mindmap"
   }
 }

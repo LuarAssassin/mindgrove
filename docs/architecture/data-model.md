@@ -44,9 +44,10 @@ Every Mind 的核心底座是**「底层知识图谱（Wiki）与上层导图视
 2. **人工精修优先权（`humanLocked` / `humanVerified`）**：
    - 人类手动重命名、改写摘要或重新拖拽挂载位置的节点自动标记 `humanEdited: true`（并支持显式锁定 `locked: true`）。
    - 后续全自动编译遇到新资料时，**禁止覆盖已锁定节点的标题与父子归属**，改为在其下追加新子节点、补充证据引文或标记 `hasConflict: true` 提醒复核。
-3. **行级引文与自动体检（`lint`）**：
-   - 编译生成的每条关键事实与表格必须携带 `^[relpath:start-end]`（相对于 `sources/` 的纯数字行号区间，禁止加 `sources/` 或 `:L` 前缀）。
-   - `lint` 引擎机械检查：引文路径与行号越界、断链 `[[slug]]`、孤立知识卡、重复概念候选与跨来源数值/结论冲突。
+3. **行级引文、防知识库中毒与自动体检（`lint`）**：
+   - **成熟度状态机（`draft → reviewed → stale`）**：AI 自动编译或内置问答写回的新知识卡默认标记 `status: "draft"`；经人工确认或精修后升为 `"reviewed"`；当底层引用源更新或出现新冲突时降为 `"stale"`。检索与二次编译时禁止将未溯源的 `"draft"` 摘要当作事实真值，防止二次改写造成“知识库中毒（Wiki Poisoning）”。
+   - **行级引文铁律**：编译生成的每条关键事实与表格必须携带 `^[relpath:start-end]`（相对于 `sources/` 的纯数字行号区间，禁止加 `sources/` 或 `:L` 前缀）。
+   - **确定性 `lint` 与模型起草分离**：`lint` 引擎纯由确定性代码机械执行（0 幻觉），覆盖引文路径与行号越界（`broken-citation`）、断链 `[[slug]]`（`broken-wikilink`）、仅引用其他 Wiki 页而无任何 `sources/` 原文锚点的二次摘要卡（`wiki-only-citation`）、孤立知识卡（`orphan-concept`）、重复概念候选与跨来源冲突；模型只负责起草结构化卡片与 `MindPatch`。
 
 ## 四、确定性检索策略
 

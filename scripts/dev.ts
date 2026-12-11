@@ -2,9 +2,7 @@ import { join, resolve } from "node:path";
 import process from "node:process";
 
 const root = resolve(import.meta.dirname, "..");
-const viewerPort = process.env.EVERY_MIND_VIEWER_PORT ?? "4174";
 const hostPort = process.env.EVERY_MIND_HOST_PORT ?? "9537";
-const viewerOrigin = `http://127.0.0.1:${viewerPort}`;
 const hostOrigin = `http://127.0.0.1:${hostPort}`;
 
 const desktopTarget =
@@ -70,35 +68,7 @@ function registerChild(entry: ManagedChild): void {
 process.once("SIGINT", () => void stop(0));
 process.once("SIGTERM", () => void stop(0));
 
-console.log(`[dev] starting viewer (${viewerOrigin}) and host (${hostOrigin})`);
-
-registerChild({
-  name: "viewer",
-  child: Bun.spawn(
-    [
-      process.execPath,
-      "run",
-      "--cwd",
-      join(root, "apps", "viewer"),
-      "dev",
-      "--host",
-      "127.0.0.1",
-      "--port",
-      viewerPort,
-      "--strictPort",
-    ],
-    {
-      cwd: root,
-      env: {
-        ...process.env,
-        EVERY_MIND_VIEWER_PORT: viewerPort,
-      },
-      stdin: "inherit",
-      stdout: "inherit",
-      stderr: "inherit",
-    },
-  ),
-});
+console.log(`[dev] starting host (${hostOrigin})`);
 
 registerChild({
   name: "host",
@@ -109,7 +79,6 @@ registerChild({
       env: {
         ...process.env,
         EVERY_MIND_HOST_PORT: hostPort,
-        EVERY_MIND_VIEWER_URL: viewerOrigin,
       },
       stdin: "inherit",
       stdout: "inherit",
@@ -118,11 +87,10 @@ registerChild({
   ),
 });
 
-const viewerOk = await waitForUrl(`${viewerOrigin}/viewer/`);
-const hostOk = viewerOk && (await waitForUrl(`${hostOrigin}/api/health`));
+const hostOk = await waitForUrl(`${hostOrigin}/api/health`);
 
 if (!hostOk) {
-  console.error("[dev] local host or viewer did not become ready in time.");
+  console.error("[dev] local host did not become ready in time.");
   await stop(1);
 } else if (!stopping) {
   console.log(`[dev] launching native client (${desktopTarget})`);

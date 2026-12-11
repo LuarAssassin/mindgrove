@@ -12,6 +12,7 @@
     "test": "bun --bun vitest --run"
   },
   "dependencies": {
-    "@every-mind/contracts": "workspace:*"
+    "@every-mind/contracts": "workspace:*",
+    "nsh-mindmap": "github:LuarAssassin/nsh-mindmap"
   }
 }

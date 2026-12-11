@@ -68,7 +68,8 @@ export function checkDependency(
     isContract &&
     ((to !== undefined && to !== from) ||
       contractForbidden.test(specifier) ||
-      contractForbidden.test(reference));
+      contractForbidden.test(reference) ||
+      (!file.endsWith("/package.json") && specifier === "nsh-mindmap"));
   const violatesAppIsolation =
     from?.startsWith("apps/") === true &&
     to?.startsWith("apps/") === true &&

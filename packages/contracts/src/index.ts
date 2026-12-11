@@ -7,6 +7,7 @@ export type {
 export type {
   ConceptCard,
   ConceptFrontmatter,
+  ConceptStatus,
   DisclosureLevel,
   LineCitation,
   LintIssue,
@@ -21,7 +22,10 @@ export type {
   MindMapDocument,
   MindNode,
   MindNodeBadge,
+  MindNodeMeta,
   MindPatchActor,
   MindPatchBatch,
   MindPatchOperation,
+  MindPatchRejection,
+  MindPatchResult,
 } from "./mindmap";

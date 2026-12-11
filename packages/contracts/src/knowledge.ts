@@ -26,10 +26,13 @@ export interface LineCitation {
   endLine: number;
 }
 
+export type ConceptStatus = "draft" | "reviewed" | "stale";
+
 export interface ConceptFrontmatter {
   slug: string;
   title: string;
   summary: string;
+  status: ConceptStatus;
   tags: string[];
   sources: string[];
   links: string[];
@@ -58,6 +61,7 @@ export type LintSeverity = "error" | "warning";
 export type LintRuleCode =
   | "broken-citation"
   | "broken-wikilink"
+  | "wiki-only-citation"
   | "orphan-concept"
   | "duplicate-candidate"
   | "conflict-unresolved";

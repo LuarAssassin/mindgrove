@@ -18,7 +18,7 @@ export default antfu(
       "**/dist/**",
       "**/out/**",
       "**/target/**",
-      "apps/client/.nsh/**",
+      "**/.nsh/**",
     ],
   },
   {
