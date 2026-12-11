@@ -1,3 +1,5 @@
+import type { MindPatchBatch } from "./mindmap";
+
 export type DisclosureLevel = "L0" | "L1" | "L2" | "L3";
 
 export type SourceOrigin =
@@ -26,6 +28,15 @@ export interface LineCitation {
   endLine: number;
 }
 
+export interface SourceSlice {
+  relPath: string;
+  startLine: number;
+  endLine: number;
+  totalLines: number;
+  lines: string[];
+  text: string;
+}
+
 export type ConceptStatus = "draft" | "reviewed" | "stale";
 
 export interface ConceptFrontmatter {
@@ -51,9 +62,37 @@ export interface SearchHit {
   slug: string;
   title: string;
   summary: string;
+  status: ConceptStatus;
   score: number;
   matchedTerms: string[];
   mapNodeIds: string[];
+  relatedSlugs: string[];
+}
+
+export interface VaultOverview {
+  indexMarkdown: string;
+  sourceCount: number;
+  conceptCount: number;
+  mapIds: string[];
+}
+
+export interface IngestInput {
+  content: string;
+  title?: string;
+  origin?: SourceOrigin;
+  originUrl?: string;
+  originApp?: string;
+  mapId?: string;
+  parentNodeId?: string;
+  autoCompile?: boolean;
+}
+
+export interface IngestResult {
+  source: SourceRecord;
+  deduplicated: boolean;
+  compiledSlugs: string[];
+  patchBatch?: MindPatchBatch;
+  appliedCount: number;
 }
 
 export type LintSeverity = "error" | "warning";

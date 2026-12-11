@@ -34,7 +34,7 @@ export default antfu(
     },
   },
   {
-    files: ["apps/host/src/main.ts"],
+    files: ["apps/host/src/main.ts", "apps/host/src/mcp-stdio.ts"],
     rules: {
       "antfu/no-top-level-await": "off",
     },

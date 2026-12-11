@@ -6,11 +6,13 @@
   "scripts": {
     "dev": "bun --watch src/main.ts",
     "start": "bun src/main.ts",
+    "mcp": "bun src/mcp-stdio.ts",
     "typecheck": "bun check",
     "lint": "eslint --cache --cache-location node_modules/.cache/eslint .",
     "test": "bun --bun vitest --run"
   },
   "dependencies": {
+    "@earendil-works/pi-ai": "0.85.1",
     "@every-mind/contracts": "workspace:*",
     "@every-mind/mind-compiler": "workspace:*"
   }

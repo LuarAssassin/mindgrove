@@ -9,9 +9,24 @@ export interface ModelProviderConfig {
   name: string;
   apiFormat: ModelApiFormat;
   baseUrl: string;
+  defaultModelId: string;
+  models: string[];
   hasApiKey: boolean;
   codingPlan: boolean;
   enabled: boolean;
+  updatedAt: string;
+}
+
+export interface UpsertModelProviderInput {
+  id: string;
+  name: string;
+  apiFormat: ModelApiFormat;
+  baseUrl: string;
+  apiKey?: string;
+  defaultModelId?: string;
+  models?: string[];
+  codingPlan?: boolean;
+  enabled?: boolean;
 }
 
 export interface ModelDescriptor {
@@ -22,13 +37,12 @@ export interface ModelDescriptor {
   supportsReasoning?: boolean;
 }
 
+export interface ModelTarget {
+  providerId: string;
+  modelId: string;
+}
+
 export interface GatewaySelection {
-  compileModel?: {
-    providerId: string;
-    modelId: string;
-  };
-  chatModel?: {
-    providerId: string;
-    modelId: string;
-  };
+  compileModel?: ModelTarget;
+  chatModel?: ModelTarget;
 }

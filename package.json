@@ -18,6 +18,7 @@
     "lint:repo": "eslint --cache --cache-location node_modules/.cache/eslint/repo . --ignore-pattern 'apps/**' --ignore-pattern 'packages/**'",
     "format": "bun --bun dprint fmt",
     "knip": "knip",
+    "mcp": "bun apps/host/src/mcp-stdio.ts",
     "client:package": "bun scripts/nsh-client.ts package App.tsx",
     "client:package:android": "bun scripts/nsh-client.ts package App.tsx --target android"
   },

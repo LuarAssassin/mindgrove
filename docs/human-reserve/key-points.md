@@ -12,7 +12,9 @@
 
 ## 演进路线
 
-- **M0（已完成）**：工程底座、机械门禁、`apps/viewer` 移除与零耦合 `packages/nsh-mindmap` 原生画布骨架落地。
-- **M1（进行中）**：完善 `nsh-mindmap` 核心交互（Xmind 快捷键、内联 `<Input>` 编辑、拖拽改父、Undo/Redo）与 `packages/mind-compiler`（Vault 读写、全自动编译管线、防中毒 `lint`、中文 BM25，跑通 `materials/01.md`–`04.md`）。
-- **M2（工作台合龙 + MCP）**：`apps/host` + `apps/client` 联调（空态双引导、粘贴自动长树、右侧可收起问答与 L2/L3 原文抽屉、本地 MCP Server）。
+- **M0（已完成）**：工程底座、机械门禁、`apps/viewer` 移除与独立开源仓库 `nsh-mindmap` 原生画布骨架落地。
+- **M1（已完成宿主与编译大脑，`nsh-mindmap` 并行演进中）**：
+  - `packages/mind-compiler`：纯文本 Vault 引擎、全自动/结构化双模编译管线、防中毒确定性 `lint`（含 `wiki-only-citation`）、零依赖中文 BM25 + 一跳图检索，跑通 `materials/01.md`–`04.md` 真实样本与锁节点保护。
+  - `apps/host`：`@earendil-works/pi-ai` 统一模型网关（支持自定义 Coding Plan 与在线模型发现）、`secret.key`（`0600`）+ AES-256-GCM 加密 `bun:sqlite`、完整 L0–L3 REST + 单 `/ws` 实时推送，以及 `stdio` + HTTP `/mcp` 双通道本地 MCP Server。
+- **M2（下一步：客户端工作台合龙）**：`apps/client` 接入 `apps/host` REST + `/ws`（空态双引导、粘贴自动长树、右侧可收起问答与 L2/L3 原文抽屉、模型网关设置面板），并同步升级 `nsh-mindmap` 最新交互能力。
 - **M3（全渠道汇聚 + 移动端）**：网页 AI 剪藏、文件夹监听、手机端 `<MindMapOutline />` 快记屏与扫码/出站中继连接。

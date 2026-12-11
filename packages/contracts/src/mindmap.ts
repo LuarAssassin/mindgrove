@@ -3,10 +3,10 @@ import type {
   MindNode as GenericMindNode,
   MindPatchBatch as GenericMindPatchBatch,
   MindPatchOperation as GenericMindPatchOperation,
+  MindPatchResult as GenericMindPatchResult,
   MindNodeBadge,
   MindPatchActor,
   MindPatchRejection,
-  MindPatchResult,
 } from "nsh-mindmap/core";
 
 export interface MindNodeMeta {
@@ -17,10 +17,6 @@ export type MindNode = GenericMindNode<MindNodeMeta>;
 export type MindMapDocument = GenericMindMapDocument<MindNodeMeta>;
 export type MindPatchOperation = GenericMindPatchOperation<MindNodeMeta>;
 export type MindPatchBatch = GenericMindPatchBatch<MindNodeMeta>;
+export type MindPatchResult = GenericMindPatchResult<MindNodeMeta>;
 
-export type {
-  MindNodeBadge,
-  MindPatchActor,
-  MindPatchRejection,
-  MindPatchResult,
-};
+export type { MindNodeBadge, MindPatchActor, MindPatchRejection };
