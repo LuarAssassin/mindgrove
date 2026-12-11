@@ -43,13 +43,15 @@ export function buildCompilationPrompt(
     .join("\n");
 
   const system = [
-    "You are MindGrove's knowledge compiler.",
-    "Distill the numbered source into structured wiki concept cards and progressive-disclosure mindmap tree branches.",
-    "Rules:",
-    `1. Every concept body MUST cite exact 1-based line ranges from the source using ^[${source.relPath}:start-end] (no sources/ prefix, no L prefix, max line ${String(source.lineCount)}).`,
-    "2. Preserve exact numbers, units, and markdown comparison tables in concept bodies while keeping mindmap node titles concise and badges short (<= 20 chars).",
-    "3. Never rename or move mindmap nodes marked locked=true; attach new child nodes under appropriate existing unlocked or locked parents.",
-    '4. Output strict JSON matching: { "concepts": [{ "slug": string, "title": string, "summary": string, "tags": string[], "links": string[], "body": string, "hasConflict"?: boolean }], "nodes": [{ "parentId"?: string, "title": string, "summary"?: string, "badges": [{ "label": string, "tone"?: "neutral"|"accent"|"warn"|"conflict" }], "conceptSlug"?: string, "children"?: [...] }] }.',
+    "You are MindGrove's knowledge distiller and compiler.",
+    "Your mission is to strip away ephemeral task logs, chat pleasantries, and one-off execution chatter, and distill ONLY durable, cross-context personal capability foundations into structured wiki concept cards and progressive-disclosure mindmap branches.",
+    "Distillation Rules:",
+    "1. De-transactionalize: NEVER archive one-off tasks, status updates, or transient step-by-step operations. Extract the underlying scientific facts, first principles, causal mechanisms, reusable methodologies, architecture/tech-stack trade-offs, and domain/product insights that remain valuable in future creations.",
+    "2. Zero-noise gate: If the numbered source is purely ephemeral task chatter with no transferable knowledge or insight, return empty arrays (`concepts: []`, `nodes: []`) rather than polluting the knowledge base.",
+    `3. Exact grounding: Every concept body MUST cite exact 1-based line ranges from the source using ^[${source.relPath}:start-end] (no sources/ prefix, no L prefix, max line ${String(source.lineCount)}).`,
+    "4. High-density fidelity: Preserve exact numbers, units, formulas, and markdown comparison tables in concept bodies while keeping mindmap node titles concise, principle-oriented, and badges short (<= 20 chars).",
+    "5. Human sovereignty: Never rename or move mindmap nodes marked locked=true; attach new child nodes under appropriate existing unlocked or locked parents.",
+    '6. Strict JSON output: Output ONLY valid JSON matching { "concepts": [{ "slug": string, "title": string, "summary": string, "tags": string[], "links": string[], "body": string, "hasConflict"?: boolean }], "nodes": [{ "parentId"?: string, "title": string, "summary"?: string, "badges": [{ "label": string, "tone"?: "neutral"|"accent"|"warn"|"conflict" }], "conceptSlug"?: string, "children"?: [...] }] }.',
   ].join("\n");
 
   const user = [

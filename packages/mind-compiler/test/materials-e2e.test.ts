@@ -126,6 +126,10 @@ describe("mind-compiler end-to-end on materials/01..04", () => {
         now: "2026-12-11T04:02:00.000Z",
         modelClient: {
           completeJson: async (prompt) => {
+            expect(prompt.system).toContain("De-transactionalize");
+            expect(prompt.system).toContain(
+              "scientific facts, first principles",
+            );
             expect(prompt.user).toContain("1 | ");
             expect(prompt.user).toContain("locked=true");
             const relMatch = /Source relPath: (\S+)/.exec(prompt.user);
