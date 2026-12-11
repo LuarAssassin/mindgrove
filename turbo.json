@@ -1,0 +1,78 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "agentGuidance": false,
+  "cacheMaxAge": "7d",
+  "cacheMaxSize": "10GB",
+  "tasks": {
+    "transit": {
+      "inputs": ["$TURBO_DEFAULT$", "!**/*.md"],
+      "dependsOn": ["^transit"]
+    },
+    "build": {
+      "inputs": ["$TURBO_DEFAULT$", "!**/*.md"],
+      "dependsOn": ["transit"],
+      "outputs": ["dist/**", "out/**", "lib/**"]
+    },
+    "typecheck": {
+      "inputs": ["$TURBO_DEFAULT$", "!**/*.md"],
+      "dependsOn": ["build"],
+      "outputs": []
+    },
+    "lint": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!**/*.md",
+        "$TURBO_ROOT$/eslint.config.js"
+      ],
+      "outputs": []
+    },
+    "test": {
+      "inputs": ["$TURBO_DEFAULT$", "!**/*.md"],
+      "dependsOn": ["build", "^build"],
+      "outputs": []
+    },
+    "//#lint:repo": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!**/*.md",
+        "!apps/**",
+        "!packages/**",
+        "!materials/**",
+        "!references/**"
+      ],
+      "outputs": []
+    },
+    "//#typecheck:scripts": {
+      "inputs": [
+        "tsconfig.base.json",
+        "tsconfig.scripts.json",
+        "scripts/**/*.ts",
+        "knip.config.ts"
+      ],
+      "outputs": []
+    },
+    "//#test:scripts": {
+      "inputs": [
+        "scripts/**",
+        "package.json",
+        "turbo.json",
+        "apps/*/package.json",
+        "packages/*/package.json"
+      ],
+      "outputs": []
+    },
+    "//#knip": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!**/*.md",
+        "!materials/**",
+        "!references/**"
+      ],
+      "outputs": []
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    }
+  }
+}

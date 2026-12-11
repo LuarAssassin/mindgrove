@@ -1,0 +1,17 @@
+{
+  "name": "@every-mind/host",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "bun --watch src/main.ts",
+    "start": "bun src/main.ts",
+    "typecheck": "bun check",
+    "lint": "eslint --cache --cache-location node_modules/.cache/eslint .",
+    "test": "bun --bun vitest --run"
+  },
+  "dependencies": {
+    "@every-mind/contracts": "workspace:*",
+    "@every-mind/mind-compiler": "workspace:*"
+  }
+}

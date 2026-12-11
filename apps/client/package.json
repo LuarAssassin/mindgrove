@@ -1,0 +1,17 @@
+{
+  "name": "@every-mind/client",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "bun ../../scripts/nsh-client.ts run App.tsx",
+    "typecheck": "bun ../../scripts/nsh-client.ts check",
+    "lint": "eslint --cache --cache-location node_modules/.cache/eslint .",
+    "test": "bun ../../scripts/nsh-client.ts test",
+    "package": "bun ../../scripts/nsh-client.ts package App.tsx",
+    "package:android": "bun ../../scripts/nsh-client.ts package App.tsx --target android"
+  },
+  "dependencies": {
+    "@every-mind/contracts": "workspace:*"
+  }
+}

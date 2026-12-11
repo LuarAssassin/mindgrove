@@ -1,0 +1,13 @@
+/references/
+.DS_Store
+node_modules/
+dist/
+out/
+target/
+.turbo/
+.nsh/
+apps/client/.nsh/
+.everymind/
+.env
+.env.*
+!.env.example

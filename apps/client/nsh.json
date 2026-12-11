@@ -1,0 +1,25 @@
+{
+  "name": "EveryMind",
+  "id": "dev.everymind.client",
+  "version": "0.1.0",
+  "build": 1,
+  "schemes": ["everymind"],
+  "web": {
+    "base": "/"
+  },
+  "capabilities": {
+    "network": {
+      "hosts": ["*"]
+    },
+    "webview": {
+      "hosts": ["*"]
+    },
+    "clipboard": true,
+    "picker": true,
+    "application": true
+  },
+  "features": ["websocket"],
+  "android": {
+    "usesCleartextTraffic": true
+  }
+}
